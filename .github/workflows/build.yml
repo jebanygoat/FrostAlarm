@@ -1,0 +1,26 @@
+name: Build FrostAlarm IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned application
+        run: xcodebuild -project FrostAlarm.xcodeproj -scheme FrostAlarm -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/FrostAlarm.app Payload/
+          zip -qr FrostAlarm.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrostAlarm-IPA
+          path: FrostAlarm.ipa
