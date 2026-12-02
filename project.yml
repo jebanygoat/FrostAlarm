@@ -10,13 +10,17 @@ targets:
       - path: FrostAlarm.swift
       - path: Sounds
         buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        NSAlarmKitUsageDescription: Frost ustawia poranne alarmy.
+        NSCameraUsageDescription: Zdjęcia wanny do lokalnej weryfikacji.
+        UILaunchScreen: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: pl.frostalarm.personal
         SWIFT_VERSION: '5.0'
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_NSAlarmKitUsageDescription: Frost ustawia poranne alarmy.
-        INFOPLIST_KEY_NSCameraUsageDescription: Zdjęcia wanny do lokalnej weryfikacji.
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: '1'
         CODE_SIGNING_ALLOWED: NO
+        MARKETING_VERSION: '1.0'
+        CURRENT_PROJECT_VERSION: '4'
